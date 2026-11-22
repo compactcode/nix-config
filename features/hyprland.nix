@@ -37,6 +37,7 @@ delib.module {
       pipewire.enable = true;
       polkit-gnome.enable = true;
       hypridle.enable = true;
+      hyprsunset.enable = true;
     };
     xdg.enable = true;
   };
