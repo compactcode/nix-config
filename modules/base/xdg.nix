@@ -27,20 +27,14 @@ delib.module {
         enable = true;
         defaultApplications = {
           "application/pdf" = "org.pwmt.zathura.desktop";
-          "image/gif" = "imv.desktop";
-          "image/jpeg" = "imv.desktop";
-          "image/png" = "imv.desktop";
-          "image/svg+xml" = "imv.desktop";
-          "image/tiff" = "imv.desktop";
-          "image/webp" = "imv.desktop";
+          "image/*" = "imv.desktop";
           "inode/directory" = "yazi.desktop";
           "text/html" = "firefox.desktop";
           "text/markdown" = "nvim.desktop";
           "text/plain" = "nvim.desktop";
-          "video/mp4" = "mpv.desktop";
-          "video/quicktime" = "mpv.desktop";
+          "video/*" = "mpv.desktop";
+          # alias, not matched by the glob
           "video/x-matroska" = "mpv.desktop";
-          "video/x-ms-wmv" = "mpv.desktop";
           "x-scheme-handler/http" = "firefox.desktop";
           "x-scheme-handler/https" = "firefox.desktop";
         };
