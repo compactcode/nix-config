@@ -6,10 +6,10 @@
 delib.module {
   name = "programs.walker";
 
-  home.ifEnabled.programs.walker = {
-    config.theme = "stylix";
+  home.ifEnabled.services.walker.theme = {
+    name = "stylix";
 
-    themes.stylix.style = let
+    style = let
       colors = homeconfig.lib.stylix.colors.withHashtag;
     in ''
       @define-color window_bg_color ${colors.base00};
