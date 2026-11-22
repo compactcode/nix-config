@@ -22,6 +22,9 @@ delib.module {
 
       plugins.superpowers = inputs.superpowers;
 
+      # allow claude to modify settings but overwrite with nix
+      mutableSettings = true;
+
       settings = {
         effortLevel = "high";
         # enable claude in chrome browser tools by default
