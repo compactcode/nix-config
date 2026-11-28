@@ -44,7 +44,6 @@ delib.module {
         ];
         permissions = {
           allow = [
-            "Bash(awk:*)"
             "Bash(basename:*)"
             "Bash(bin/rspec:*)"
             "Bash(bundle check:*)"
@@ -68,9 +67,7 @@ delib.module {
             "Bash(diff:*)"
             "Bash(dirname:*)"
             "Bash(du:*)"
-            "Bash(env)"
             "Bash(file:*)"
-            "Bash(find:*)"
             "Bash(gem env:*)"
             "Bash(gem list:*)"
             "Bash(gem which:*)"
@@ -130,6 +127,16 @@ delib.module {
             "WebFetch(domain:www.anthropic.com)"
             "WebFetch(domain:www.home-assistant.io)"
             "WebSearch"
+          ];
+          # credentials, browser profiles and network shares are off limits
+          deny = [
+            "Read(//mnt/nfs/**)"
+            "Read(~/.config/1Password/**)"
+            "Read(~/.config/chromium/**)"
+            "Read(~/.config/gh/**)"
+            "Read(~/.config/op/**)"
+            "Read(~/.mozilla/**)"
+            "Read(~/.ssh/**)"
           ];
           defaultMode = "auto";
         };
