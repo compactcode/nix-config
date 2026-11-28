@@ -32,7 +32,7 @@ delib.host {
     services = {
       nfs = {
         enable = true;
-        # personal documents stay unreachable until mounted by hand
+        # mount by hand
         automount = false;
         shares.documents.enable = true;
       };

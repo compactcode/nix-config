@@ -40,7 +40,7 @@ delib.module {
   nixos.always = {cfg, ...}: {
     users.users.${cfg.primary.id} = {
       isNormalUser = true;
-      # placeholder for a new host only, replace it with `passwd` on first login
+      # placeholder, change on first login
       initialPassword = cfg.primary.id;
       extraGroups = ["wheel"];
       openssh.authorizedKeys.keys = [

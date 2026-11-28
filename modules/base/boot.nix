@@ -18,7 +18,7 @@ delib.module {
         systemd-boot = {
           enable = true;
           configurationLimit = 10;
-          # prevent editing kernel options from the boot menu
+          # lock kernel options
           editor = false;
         };
       };

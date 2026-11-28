@@ -8,7 +8,7 @@ delib.module {
 
   options.services.nfs = with delib; {
     enable = boolOption false;
-    # mount shares when first accessed, otherwise they need mounting by hand as root
+    # mount on first access
     automount = boolOption true;
     shares = {
       config = {

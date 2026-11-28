@@ -128,7 +128,7 @@ delib.module {
             "WebFetch(domain:www.home-assistant.io)"
             "WebSearch"
           ];
-          # credentials, browser profiles and network shares are off limits
+          # block credentials and shares
           deny = [
             "Read(//mnt/nfs/**)"
             "Read(~/.config/1Password/**)"

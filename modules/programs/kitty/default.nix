@@ -13,10 +13,9 @@ delib.module {
   options = {
     programs.kitty = with delib; {
       enable = boolOption false;
-      # kitty expands the variable and appends its pid
       listenSocket = strOption (
         if pkgs.stdenv.hostPlatform.isLinux
-        # a private directory, unlike an abstract socket any local process can reach
+        # private to the user
         then "unix:\${XDG_RUNTIME_DIR}/kitty"
         else "unix:/tmp/kitty"
       );
@@ -37,7 +36,7 @@ delib.module {
       };
 
       settings = {
-        # allow controlling kitty from scripts over the socket, never from terminal output
+        # allow controlling kitty from scripts
         allow_remote_control = "socket-only";
         # allow using the alt key
         macos_option_as_alt = "both";
