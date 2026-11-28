@@ -22,6 +22,8 @@ A minimal, declarative development environment that is fast, efficient and keybo
 
 Apply a configuration with `nh os switch` (NixOS) or `nh darwin switch` (macOS).
 
+A new NixOS host starts with a placeholder password. Run `passwd` on first login.
+
 # Features
 
 ## Declarative
