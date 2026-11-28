@@ -8,6 +8,8 @@ delib.module {
 
   options.services.nfs = with delib; {
     enable = boolOption false;
+    # mount shares when first accessed, otherwise they need mounting by hand as root
+    automount = boolOption true;
     shares = {
       config = {
         enable = boolOption false;
@@ -53,14 +55,15 @@ delib.module {
           value = {
             device = "${cfg.serverHost}:${share.remotePath}";
             fsType = "nfs";
-            options = [
-              # connect on-demand
-              "x-systemd.automount"
+            options =
               # not at boot
-              "noauto"
-              # disconnect when no longer in use
-              "x-systemd.idle-timeout=600"
-            ];
+              ["noauto"]
+              ++ pkgs.lib.optionals cfg.automount [
+                # connect on-demand
+                "x-systemd.automount"
+                # disconnect when no longer in use
+                "x-systemd.idle-timeout=600"
+              ];
           };
         })
         enabledShares

@@ -32,10 +32,9 @@ delib.host {
     services = {
       nfs = {
         enable = true;
-        shares = {
-          config.enable = true;
-          documents.enable = true;
-        };
+        # personal documents stay unreachable until mounted by hand
+        automount = false;
+        shares.documents.enable = true;
       };
       tlp.enable = true;
       # trial screen sleep again
