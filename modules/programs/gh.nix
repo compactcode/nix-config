@@ -18,7 +18,6 @@ delib.module {
     # read-only commands claude can run without asking
     programs.claude-code.settings.permissions = {
       allow = [
-        "Bash(gh api repos/:*)"
         "Bash(gh api user --jq '.login')"
         "Bash(gh auth status)"
         "Bash(gh cache list:*)"
