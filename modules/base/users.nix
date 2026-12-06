@@ -13,6 +13,7 @@ delib.module {
     name = strOption "Shanon McQuay";
     email = strOption "hi@shan.dog";
     sshkey = strOption "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDPCP4SqkSwxkX9dkk36idNz7wCtXfa84hwkkflJVuDF";
+    signingkey = strOption "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC/rkAQjcS0GiQMcEDZXJsaFeBsY79yEElJ3Tp84rZIG";
   };
 
   # export 'homeconfig'

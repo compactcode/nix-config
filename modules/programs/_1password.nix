@@ -9,7 +9,20 @@ delib.module {
   # password manager
   name = "programs._1password";
 
-  options = delib.singleEnableOption false;
+  options.programs._1password = with delib; {
+    enable = boolOption false;
+    # keys the ssh agent loads: https://developer.1password.com/docs/ssh/agent/config
+    sshKeys = listOfOption attrs [
+      {
+        item = "authentication-key";
+        vault = "Personal";
+      }
+      {
+        item = "signing-key";
+        vault = "Development";
+      }
+    ];
+  };
 
   darwin.ifEnabled = {
     homebrew = {
@@ -70,9 +83,17 @@ delib.module {
     };
   };
 
-  home.ifEnabled = {myconfig, ...}: {
+  home.ifEnabled = {
+    cfg,
+    myconfig,
+    ...
+  }: {
+    xdg.configFile."1Password/ssh/agent.toml".source = (pkgs.formats.toml {}).generate "agent.toml" {
+      ssh-keys = cfg.sshKeys;
+    };
+
     # allow signing commits with our ssh key
-    home.file.".ssh/allowed_signers".text = "* ${myconfig.users.primary.sshkey}";
+    home.file.".ssh/allowed_signers".text = "* ${myconfig.users.primary.signingkey}";
 
     programs = {
       # configure signing
@@ -91,7 +112,7 @@ delib.module {
             };
             format = "ssh";
           };
-          user.signingkey = myconfig.users.primary.sshkey;
+          user.signingkey = myconfig.users.primary.signingkey;
         };
       };
 
