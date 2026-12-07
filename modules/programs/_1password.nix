@@ -87,46 +87,41 @@ delib.module {
     cfg,
     myconfig,
     ...
-  }: {
+  }: let
+    # 1password agent socket
+    sock =
+      if pkgs.stdenv.hostPlatform.isDarwin
+      then "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+      else "$HOME/.1password/agent.sock";
+  in {
     xdg.configFile."1Password/ssh/agent.toml".source = (pkgs.formats.toml {}).generate "agent.toml" {
       ssh-keys = cfg.sshKeys;
     };
 
-    # allow signing commits with our ssh key
-    home.file.".ssh/allowed_signers".text = "* ${myconfig.users.primary.signingkey}";
+    # point ssh-add and friends at 1password
+    sshAuthSock = {
+      enable = true;
+      initialization.bash = ''export SSH_AUTH_SOCK="${sock}"'';
+      systemd.socketProviderUnit = "_1password.service";
+    };
 
     programs = {
-      # configure signing
-      git = {
-        # sign commits using an ssh key
-        signing.format = "ssh";
-        settings = {
-          commit.gpgsign = true;
-          gpg = {
-            ssh = {
-              allowedSignersFile = "~/.ssh/allowed_signers";
-              program = lib.mkMerge [
-                (lib.mkIf pkgs.stdenv.hostPlatform.isLinux "${lib.getExe' config.programs._1password-gui.package "op-ssh-sign"}")
-                (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin "/Applications/1Password.app/Contents/MacOS/op-ssh-sign")
-              ];
-            };
-            format = "ssh";
-          };
-          user.signingkey = myconfig.users.primary.signingkey;
-        };
+      # sign commits and tags with an ssh key
+      git.signing = {
+        format = "ssh";
+        key = myconfig.users.primary.signingkey;
+        signByDefault = true;
+        signer =
+          if pkgs.stdenv.hostPlatform.isDarwin
+          then "/Applications/1Password.app/Contents/MacOS/op-ssh-sign"
+          else lib.getExe' config.programs._1password-gui.package "op-ssh-sign";
+        allowedSigners = "* ${myconfig.users.primary.signingkey}";
       };
 
-      # configure ssh
       ssh = {
         enable = true;
-        extraConfig = lib.mkMerge [
-          (lib.mkIf pkgs.stdenv.hostPlatform.isLinux ''
-            IdentityAgent "~/.1password/agent.sock"
-          '')
-          (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin ''
-            IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
-          '')
-        ];
+        # for gui apps that never see SSH_AUTH_SOCK
+        settings."*".IdentityAgent = ''"${lib.replaceStrings ["$HOME"] ["~"] sock}"'';
       };
     };
   };
