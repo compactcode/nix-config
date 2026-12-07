@@ -9,7 +9,6 @@ delib.module {
     homebrew.enable = true;
     programs = {
       _1password.enable = true;
-      atlassian-cli.enable = true;
       bruno.enable = true;
       claude-desktop.enable = true;
       colima.enable = true;
