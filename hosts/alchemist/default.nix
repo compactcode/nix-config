@@ -11,12 +11,18 @@ delib.host {
   home.home.stateVersion = "24.05";
 
   myconfig = {
-    users.primary = {
-      sshkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAqk2PNxkCN+aDkyff2MyVp0bJ+QJo52t094WfUP9rHA";
-      signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAqk2PNxkCN+aDkyff2MyVp0bJ+QJo52t094WfUP9rHA";
-    };
+    users.primary.signingkey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIL2oaaXfBgkbXFXQoZbWsHyF95U9Wv2eGISO8AAYVHCI";
 
-    programs._1password.sshKeys = [{vault = "Employee";}];
+    programs._1password.sshKeys = [
+      {
+        item = "authentication-key";
+        vault = "Employee";
+      }
+      {
+        item = "signing-key";
+        vault = "Employee";
+      }
+    ];
 
     # enable feature sets
     features = {
