@@ -12,9 +12,7 @@ delib.module {
 
   home.ifEnabled = let
     to = "${homeconfig.xdg.configHome}/herdr/scripts/herdr-tab-open.sh";
-    # focus-or-create a tab by title (kitty's alt+e/g/l/p/s/a). ctrl+alt avoids
-    # herdr's built-in prefix+e/s/p/g bindings. A non-empty cmd is run when the
-    # tab is created (e.g. the ai tab starts claude).
+    # focus-or-create a tab by title, running cmd when it is created
     tabKey = key: label: cmd: {
       inherit key;
       type = "shell";
@@ -26,18 +24,17 @@ delib.module {
       enable = true;
       settings = {
         onboarding = false;
-        # direct chord for the workspace picker, matching the ctrl+alt tab keys
-        keys.workspace_picker = "ctrl+alt+w";
+        keys.workspace_picker = "alt+w";
         keys.command = [
-          (tabKey "ctrl+alt+e" "editor" "")
-          (tabKey "ctrl+alt+g" "git" "")
-          (tabKey "ctrl+alt+l" "logs" "")
-          (tabKey "ctrl+alt+p" "processes" "")
-          (tabKey "ctrl+alt+s" "shell" "")
-          (tabKey "ctrl+alt+a" "ai" "claude-gh")
+          (tabKey "alt+e" "editor" "")
+          (tabKey "alt+g" "git" "")
+          (tabKey "alt+l" "logs" "")
+          (tabKey "alt+p" "processes" "")
+          (tabKey "alt+s" "shell" "")
+          (tabKey "alt+a" "ai" "claude-gh")
           # zoxide/fzf project picker → focus-or-create its workspace
           {
-            key = "ctrl+alt+n";
+            key = "alt+n";
             type = "pane";
             command = "${homeconfig.xdg.configHome}/herdr/scripts/herdr-pick.sh";
           }
