@@ -38,7 +38,7 @@ A new NixOS host starts with a placeholder password. Run `passwd` on first login
 
 * **Window management:** Hyprland on Linux, AeroSpace on macOS.
 * **Launcher:** walker on Linux, Raycast on macOS.
-* **Terminal and editor:** kitty and a nixvim-built Neovim.
+* **Terminal and editor:** kitty with herdr, and a nixvim-built Neovim.
 
 ## Terminal Tools
 
@@ -57,8 +57,8 @@ A new NixOS host starts with a placeholder password. Run `passwd` on first login
 
 * **Ergonomic keyboard system:** a consistent, layered shortcut system built on home row modifiers.
   * Support both Colemak-DH and QWERTY.
-  * Keep bindings consistent from the OS through kitty and Neovim.
-  * Add window management scripts, e.g. pin kitty tabs to workspaces and jump to them directly.
+  * Keep bindings consistent from the OS through herdr and Neovim.
+  * Add window management scripts, e.g. pin herdr tabs to workspaces and jump to them directly.
 
 # Documentation
 
