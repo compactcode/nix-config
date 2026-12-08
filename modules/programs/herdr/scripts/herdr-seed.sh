@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # herdr-seed.sh — seed a herdr workspace for a project, basic or devenv:
 #   basic:  editor(nvim) · shell · git(lazygit) · ai(claude-gh)
-#   devenv: editor · shell · processes(devenv up) · git · logs · ai
+#   devenv: editor · shell · processes(devenv up) · git · ai
+#   (processes only when the project defines processes or services)
 #
 # Usage: herdr-seed.sh [project-dir] (default $PWD). Needs a running herdr and jq.
 set -euo pipefail
@@ -23,14 +24,11 @@ basic_tabs=(
   "git|lazygit"
   "ai|claude-gh"
 )
-devenv_tabs=(
-  "editor|$(de nvim)"
-  "shell|"
-  "processes|$(de 'devenv up')"
-  "git|$(de lazygit)"
-  "logs|"
-  "ai|$(de claude-gh)"
-)
+# processes tab only when devenv has something to run (services add processes)
+has_processes() {
+  (cd "$1" && devenv eval processes 2>/dev/null) \
+    | jq -e '.processes | length > 0' >/dev/null 2>&1
+}
 
 # devenv projects often have no flake.nix, so also match devenv.nix/yaml/.envrc
 is_devenv() {
@@ -42,7 +40,9 @@ is_devenv() {
 }
 if is_devenv "$PROJECT_DIR"; then
   session=devenv
-  tabs=("${devenv_tabs[@]}")
+  tabs=("editor|$(de nvim)" "shell|")
+  has_processes "$PROJECT_DIR" && tabs+=("processes|$(de 'devenv up')")
+  tabs+=("git|$(de lazygit)" "ai|$(de claude-gh)")
 else
   session=basic
   tabs=("${basic_tabs[@]}")
