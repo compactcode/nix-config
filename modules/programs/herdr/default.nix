@@ -27,10 +27,10 @@ delib.module {
         keys.workspace_picker = "alt+w";
         keys.goto = "alt+f";
         keys.command = [
-          (tabKey "alt+e" "editor" "")
-          (tabKey "alt+g" "git" "")
+          (tabKey "alt+e" "editor" "nvim")
+          (tabKey "alt+g" "git" "lazygit")
           (tabKey "alt+l" "logs" "")
-          (tabKey "alt+p" "processes" "")
+          (tabKey "alt+p" "processes" "devenv up")
           (tabKey "alt+s" "shell" "")
           (tabKey "alt+a" "ai" "claude-gh")
           # zoxide/fzf project picker → focus-or-create its workspace
