@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # herdr-tab-open.sh — focus-or-create a tab by name in the focused workspace.
-# The herdr analogue of kitty's tab-open.sh, driven over the socket API.
 #
 # Usage: herdr-tab-open.sh <label> [command...]
 #   e.g. herdr-tab-open.sh git lazygit
@@ -12,7 +11,7 @@ command -v jq >/dev/null || { echo "herdr-tab-open: jq is required" >&2; exit 1;
 hid() { jq -r --arg k "$1" '[.. | objects | .[$k]? // empty] | first // empty'; }
 
 # Scope to the focused workspace so a tab named "git" in another workspace
-# never steals the jump (mirrors the current-window scoping in the kitty script).
+# never steals the jump.
 WS_ID=$(herdr workspace list | jq -r '[.. | objects | select(.focused==true) | .workspace_id] | first // empty')
 
 # Existing tab with this label in that workspace? (only TabInfo has pane_count,
