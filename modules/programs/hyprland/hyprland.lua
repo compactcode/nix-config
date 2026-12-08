@@ -10,24 +10,12 @@ local function focus_or_exec(ws, class, cmd)
   end
 end
 
--- focus the project terminal on a workspace, picking a project if missing
-local function focus_or_project(ws)
-  local win = hl.get_windows({ workspace = ws, class = "kitty" })[1]
-  if win then
-    hl.dispatch(hl.dsp.focus({ window = win }))
-  else
-    hl.dispatch(hl.dsp.focus({ workspace = ws }))
-    hl.exec_cmd("~/.local/share/walker/project.sh")
-  end
-end
-
 -- applications tied to particular workspaces
 hl.bind(mod .. " + A", hl.dsp.exec_cmd("~/.local/share/walker/project.sh"))
-hl.bind(mod .. " + E", function() focus_or_project(3) end)
 hl.bind(mod .. " + N", function() focus_or_exec(1, "firefox", "firefox") end)
 hl.bind(mod .. " + O", function() focus_or_exec(4, "obsidian", "obsidian") end)
 hl.bind(mod .. " + R", function() focus_or_exec(5, "Slack", "slack") end)
-hl.bind(mod .. " + S", function() focus_or_project(2) end)
+hl.bind(mod .. " + S", function() focus_or_exec(2, "herdr", "kitty --class herdr ~/.config/herdr/scripts/herdr-attach.sh") end)
 
 -- applications
 hl.bind(mod .. " + I", hl.dsp.exec_cmd("walker"))
