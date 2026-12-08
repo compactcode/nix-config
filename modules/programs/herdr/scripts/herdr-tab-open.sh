@@ -6,25 +6,15 @@
 set -euo pipefail
 
 LABEL=$1; shift
-command -v jq >/dev/null || { echo "herdr-tab-open: jq is required" >&2; exit 1; }
 
-hid() { jq -r --arg k "$1" '[.. | objects | .[$k]? // empty] | first // empty'; }
-
-# Scope to the focused workspace so a tab named "git" in another workspace
-# never steals the jump.
-WS_ID=$(herdr workspace list | jq -r '[.. | objects | select(.focused==true) | .workspace_id] | first // empty')
-
-# Existing tab with this label in that workspace? (only TabInfo has pane_count,
-# so this never matches a pane that happens to share the label)
-TAB_ID=$(herdr tab list ${WS_ID:+--workspace "$WS_ID"} \
-  | jq -r --arg l "$LABEL" '[.. | objects | select(.label==$l and has("pane_count")) | .tab_id] | first // empty')
+# scope to the focused workspace so a "git" tab elsewhere never steals the jump
+WS_ID=$(herdr workspace list | jq -r '.result.workspaces[] | select(.focused) | .workspace_id')
+TAB_ID=$(herdr tab list --workspace "$WS_ID" \
+  | jq -r --arg l "$LABEL" '[.result.tabs[] | select(.label == $l) | .tab_id] | first // empty')
 
 if [ -n "$TAB_ID" ]; then
   herdr tab focus "$TAB_ID"
 else
-  created=$(herdr tab create ${WS_ID:+--workspace "$WS_ID"} --label "$LABEL" --focus)
-  if [ $# -gt 0 ]; then
-    pane=$(printf '%s' "$created" | hid pane_id)
-    [ -n "$pane" ] && herdr pane run "$pane" "$*"
-  fi
+  pane=$(herdr tab create --label "$LABEL" --focus | jq -r '.result.root_pane.pane_id')
+  if [ $# -gt 0 ]; then herdr pane run "$pane" "$*"; fi
 fi
