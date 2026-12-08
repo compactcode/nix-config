@@ -25,6 +25,7 @@ delib.module {
       settings = {
         onboarding = false;
         keys.workspace_picker = "alt+w";
+        keys.goto = "alt+f";
         keys.command = [
           (tabKey "alt+e" "editor" "")
           (tabKey "alt+g" "git" "")
