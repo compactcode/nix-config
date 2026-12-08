@@ -18,7 +18,7 @@ delib.module {
           cl = "claude";
         }
         // lib.optionalAttrs myconfig.programs._1password.enable {
-          clg = ''GH_TOKEN="$(op read op://development/github-cli/claude)" claude'';
+          claude-gh = ''GH_TOKEN="$(op read op://development/github-cli/claude)" claude'';
         };
     };
 
