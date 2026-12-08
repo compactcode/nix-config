@@ -1,6 +1,7 @@
 {
   delib,
   inputs,
+  lib,
   pkgs,
   ...
 }:
@@ -10,9 +11,15 @@ delib.module {
 
   options = delib.singleEnableOption false;
 
-  home.ifEnabled = {
+  home.ifEnabled = {myconfig, ...}: {
     home = {
-      shellAliases.cl = "claude";
+      shellAliases =
+        {
+          cl = "claude";
+        }
+        // lib.optionalAttrs myconfig.programs._1password.enable {
+          clg = ''GH_TOKEN="$(op read op://development/github-cli/claude)" claude'';
+        };
     };
 
     programs.claude-code = {
