@@ -66,19 +66,23 @@ delib.module {
     ];
 
     home.shellAliases = {
-      # attach to herdr focused on this dir's workspace (seeding it if new)
-      h = "${homeconfig.xdg.configHome}/herdr/scripts/herdr-here.sh";
-      # seed a fresh workspace (basic or devenv, auto-detected)
-      hb = "${homeconfig.xdg.configHome}/herdr/scripts/herdr-seed.sh";
+      # attach to herdr, or pick a project to start in
+      h = "${homeconfig.xdg.configHome}/herdr/scripts/herdr-attach.sh";
     };
 
-    # attach, focused on this dir's workspace (focus-or-create + seed)
-    xdg.configFile."herdr/scripts/herdr-here.sh" = {
+    # attach, or pick a project and start herdr in it
+    xdg.configFile."herdr/scripts/herdr-attach.sh" = {
       executable = true;
-      source = ./scripts/herdr-here.sh;
+      source = ./scripts/herdr-attach.sh;
     };
 
-    # focus-or-create the workspace for a dir (shared by herdr-here/herdr-pick)
+    # zoxide/fzf project chooser, prints the picked dir
+    xdg.configFile."herdr/scripts/herdr-choose-project.sh" = {
+      executable = true;
+      source = ./scripts/herdr-choose-project.sh;
+    };
+
+    # start the server, then focus-or-create the workspace for a dir
     xdg.configFile."herdr/scripts/herdr-open.sh" = {
       executable = true;
       source = ./scripts/herdr-open.sh;
@@ -90,7 +94,7 @@ delib.module {
       source = ./scripts/herdr-pick.sh;
     };
 
-    # seed a workspace, mirroring the kitty basic/devenv sessions
+    # seed a workspace (basic or devenv, auto-detected)
     xdg.configFile."herdr/scripts/herdr-seed.sh" = {
       executable = true;
       source = ./scripts/herdr-seed.sh;

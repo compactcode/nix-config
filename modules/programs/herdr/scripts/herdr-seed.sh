@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# herdr-seed.sh — seed a herdr workspace for a project, mirroring the kitty
-# session-basic/devenv split:
+# herdr-seed.sh — seed a herdr workspace for a project, basic or devenv:
 #   basic:  editor(nvim) · shell · git(lazygit) · ai(claude-gh)
 #   devenv: editor · shell · processes(devenv up) · git · logs · ai
 #
