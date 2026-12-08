@@ -34,7 +34,7 @@ delib.module {
           (tabKey "ctrl+alt+l" "logs" "")
           (tabKey "ctrl+alt+p" "processes" "")
           (tabKey "ctrl+alt+s" "shell" "")
-          (tabKey "ctrl+alt+a" "ai" "claude")
+          (tabKey "ctrl+alt+a" "ai" "claude-gh")
           # zoxide/fzf project picker → focus-or-create its workspace
           {
             key = "ctrl+alt+n";

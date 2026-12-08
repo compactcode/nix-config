@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # herdr-seed.sh — seed a herdr workspace for a project, mirroring the kitty
 # session-basic/devenv split:
-#   basic:  editor(nvim) · shell · git(lazygit) · ai(claude)
+#   basic:  editor(nvim) · shell · git(lazygit) · ai(claude-gh)
 #   devenv: editor · shell · processes(devenv up) · git · logs · ai
 #
 # Usage: herdr-seed.sh [project-dir] (default $PWD). Needs a running herdr and jq.
@@ -22,7 +22,7 @@ basic_tabs=(
   "editor|nvim"
   "shell|"
   "git|lazygit"
-  "ai|claude"
+  "ai|claude-gh"
 )
 devenv_tabs=(
   "editor|$(de nvim)"
@@ -30,7 +30,7 @@ devenv_tabs=(
   "processes|$(de 'devenv up')"
   "git|$(de lazygit)"
   "logs|"
-  "ai|$(de claude)"
+  "ai|$(de claude-gh)"
 )
 
 # devenv projects often have no flake.nix, so also match devenv.nix/yaml/.envrc
