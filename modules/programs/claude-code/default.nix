@@ -18,10 +18,8 @@ delib.module {
       # claude with its own github token; don't start without it
       packages = lib.optionals myconfig.programs._1password.enable [
         (pkgs.writeShellScriptBin "claude-gh" ''
-          token=$(op read op://development/github-cli/claude) || {
-            echo "claude-gh: couldn't read the github token from 1password" >&2
-            exit 1
-          }
+          set -e
+          token=$(op read op://development/github-cli/claude)
           GH_TOKEN=$token exec claude "$@"
         '')
       ];
