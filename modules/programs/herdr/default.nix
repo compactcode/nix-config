@@ -39,6 +39,11 @@ delib.module {
             type = "pane";
             command = "${homeconfig.xdg.configHome}/herdr/scripts/herdr-pick.sh";
           }
+          {
+            key = "alt+d";
+            type = "shell";
+            command = "${homeconfig.xdg.configHome}/herdr/scripts/herdr-next-done.sh";
+          }
         ];
       };
     };
@@ -93,6 +98,12 @@ delib.module {
     xdg.configFile."herdr/scripts/herdr-pick.sh" = {
       executable = true;
       source = ./scripts/herdr-pick.sh;
+    };
+
+    # focus the done agent that finished first
+    xdg.configFile."herdr/scripts/herdr-next-done.sh" = {
+      executable = true;
+      source = ./scripts/herdr-next-done.sh;
     };
 
     # seed a workspace (basic or devenv, auto-detected)
