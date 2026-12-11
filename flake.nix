@@ -10,10 +10,6 @@
       url = "github:mattpocock/skills";
       flake = false;
     };
-    superpowers = {
-      url = "github:obra/superpowers";
-      flake = false;
-    };
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs.nixpkgs.follows = "nixpkgs";

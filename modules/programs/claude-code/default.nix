@@ -30,8 +30,6 @@ delib.module {
 
       package = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code;
 
-      plugins.superpowers = inputs.superpowers;
-
       # allow claude to modify settings but overwrite with nix
       mutableSettings = true;
 
@@ -43,18 +41,6 @@ delib.module {
         includeCoAuthoredBy = false;
         outputStyle = "Concise";
         tui = "fullscreen";
-        hooks.SessionStart = [
-          {
-            matcher = "startup|clear|compact";
-            hooks = [
-              {
-                type = "command";
-                command = ''"${inputs.superpowers}/hooks/run-hook.cmd" session-start'';
-                async = false;
-              }
-            ];
-          }
-        ];
         permissions = {
           allow = [
             "Bash(basename:*)"
