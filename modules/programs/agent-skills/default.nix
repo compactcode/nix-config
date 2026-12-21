@@ -19,10 +19,15 @@ delib.module {
         local = {
           path = ./skills;
         };
-        mattpocock-skills = {
+        mattpocock-productivity = {
           path = inputs.mattpocock-skills;
           subdir = "skills/productivity";
-          filter.nameRegex = "grilling|teach";
+          filter.nameRegex = "grilling|teach|handoff|writing-for-agents";
+        };
+        mattpocock-engineering = {
+          path = inputs.mattpocock-skills;
+          subdir = "skills/engineering";
+          filter.nameRegex = "diagnosing-bugs|tdd|codebase-design|improve-codebase-architecture|prototype|research|wizard";
         };
       };
 
@@ -31,9 +36,20 @@ delib.module {
         "pr-feedback"
         "pr-rebase"
 
-        # mattpocock-skills
+        # mattpocock-productivity
         "grilling"
         "teach"
+        "handoff"
+        "writing-for-agents"
+
+        # mattpocock-engineering
+        "diagnosing-bugs"
+        "tdd"
+        "codebase-design"
+        "improve-codebase-architecture"
+        "prototype"
+        "research"
+        "wizard"
       ];
 
       targets = {
