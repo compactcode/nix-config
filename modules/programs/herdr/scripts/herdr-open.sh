@@ -2,6 +2,7 @@
 # herdr-open.sh — focus the workspace for a dir, or seed one if absent,
 # starting the herdr server first if it isn't running. Shared by
 # herdr-attach.sh, herdr-pick.sh and the walker project picker.
+# the server starts from a clean login env: panes inherit it, not the caller's.
 #
 # Usage: herdr-open.sh [project-dir]   (defaults to $PWD)
 set -euo pipefail
@@ -14,7 +15,9 @@ running() { herdr workspace list >/dev/null 2>&1; }
 
 # start a persistent server so socket calls work
 if ! running; then
-  nohup herdr server >/dev/null 2>&1 &
+  nohup env -i HOME="$HOME" USER="$USER" LOGNAME="${LOGNAME:-$USER}" \
+    TERM="${TERM:-xterm-256color}" SHELL="$SHELL" \
+    "$SHELL" -lc 'cd ~ && exec herdr server' >/dev/null 2>&1 &
   disown 2>/dev/null || true
   for _ in $(seq 1 50); do
     running && break
