@@ -34,10 +34,11 @@ delib.module {
       mutableSettings = true;
 
       settings = {
+        model = "claude-opus-5-6";
         effortLevel = "high";
         # enable claude in chrome browser tools by default
         env.CLAUDE_CODE_ENABLE_CFC = "1";
-        modelSettings."claude-opus-5-5".effortLevel = "high";
+        modelSettings."claude-opus-5-6".effortLevel = "high";
         includeCoAuthoredBy = false;
         outputStyle = "Concise";
         tui = "fullscreen";
